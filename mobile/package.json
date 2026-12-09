@@ -11,6 +11,6 @@
 	"license": "ISC",
 	"type": "commonjs",
 	"dependencies": {
-		"@appstarter/shared": "*"
+		"@kohinoor/shared": "*"
 	}
 }

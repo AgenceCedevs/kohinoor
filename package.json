@@ -24,6 +24,7 @@
 		"typescript": "latest"
 	},
 	"workspaces": [
+		"web",
 		"mobile",
 		"shared"
 	]

@@ -1,0 +1,125 @@
+.legal-modal {
+	width: min(100% - 2rem, 720px);
+	max-height: 85vh;
+	margin: auto;
+	padding: 2rem;
+	border: 0;
+	border-radius: var(--radius);
+	background: var(--bg2);
+	color: var(--text);
+	overflow: hidden;
+}
+
+.legal-modal::backdrop {
+	background: rgb(0 0 0 / 0.65);
+}
+
+.legal-modal :focus-visible {
+	outline-color: var(--accent);
+}
+
+.legal-modal__body {
+	max-height: calc(85vh - 8rem);
+	margin-bottom: 1.5rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.legal-modal h2 {
+	margin-bottom: 1rem;
+}
+
+.legal-modal h3 {
+	margin-top: 1.25rem;
+	margin-bottom: 0.5rem;
+	font-size: 1.25rem;
+}
+
+.legal-modal p,
+.legal-modal address,
+.legal-modal ul {
+	margin-bottom: 0.75rem;
+	line-height: 1.6;
+	text-align: justify;
+	hyphens: auto;
+	overflow-wrap: break-word;
+}
+
+.legal-modal address {
+	font-style: normal;
+	text-align: left;
+	hyphens: manual;
+}
+
+.legal-modal ul {
+	padding-left: 1.25rem;
+}
+
+.legal-modal a {
+	color: var(--accent);
+}
+
+@media (max-width: 767px) {
+	.legal-modal {
+		width: min(100% - 1rem, 720px);
+		max-height: 90vh;
+		padding: 1.25rem;
+	}
+
+	.legal-modal__body {
+		max-height: calc(90vh - 7rem);
+	}
+
+	.legal-modal .btn {
+		width: 100%;
+	}
+}
+
+@media (min-width: 768px) {
+	.legal-modal p,
+	.legal-modal ul {
+		text-align: justify;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+	.legal-modal {
+		width: min(100% - 3rem, 720px);
+		padding: 1.75rem;
+	}
+
+	.legal-modal__body {
+		max-height: calc(85vh - 7rem);
+	}
+}
+
+@media print {
+	body:has(.legal-modal[open]) :is(.skip-link, .header, main, .footer__grid, .footer__bottom) {
+		display: none;
+	}
+
+	.legal-modal[open] {
+		position: absolute;
+		inset: 0 auto auto 0;
+		display: block;
+		width: 100%;
+		max-height: none;
+		margin: 0;
+		padding: 0;
+		overflow: visible;
+		border: 0;
+		background: #ffffff;
+		color: #000000;
+	}
+
+	.legal-modal[open]::backdrop,
+	.legal-modal[open] .btn {
+		display: none;
+	}
+
+	.legal-modal[open] .legal-modal__body {
+		max-height: none;
+		margin: 0;
+		overflow: visible;
+	}
+}
