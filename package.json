@@ -25,6 +25,7 @@
 	},
 	"workspaces": [
 		"web",
+		"server",
 		"mobile",
 		"shared"
 	]
