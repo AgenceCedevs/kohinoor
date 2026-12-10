@@ -2,7 +2,7 @@ import { constants } from "@shared";
 import type { ReactElement } from "react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import logo from "../../assets/logo_app.svg";
+import BrandLogo from "../brand/BrandLogo";
 import type { LegalKind } from "../legalModal/LegalModal";
 import LegalModal from "../legalModal/LegalModal";
 import "./Footer.css";
@@ -43,13 +43,8 @@ function Footer(): ReactElement {
 		<footer className="footer" id="footer">
 			<div className="container footer__grid">
 				<div className="footer__brand">
-					<Link to={constants.ROUTE_HOME} className="footer__logo">
-						<img src={logo} alt={constants.COMPANY.name} />
-					</Link>
+					<BrandLogo variant="footer" />
 					<p>{constants.COMPANY.slogan}</p>
-					<Link to={constants.ROUTE_CONTACT} className="btn btn--primary">
-						Nous contacter
-					</Link>
 				</div>
 
 				<nav className="footer__col" aria-label="Plan du site">

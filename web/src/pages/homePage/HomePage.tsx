@@ -1,231 +1,175 @@
-import type { CSSProperties, ReactElement } from "react";
+import { constants } from "@shared";
+import type { ReactElement } from "react";
+import { Link } from "react-router";
+import Photo from "../../components/photo/Photo";
 import Seo from "../../components/seo/Seo";
+import type { MenuCategory } from "../../data/menu";
+import { formatPrice, getStartingPrice, menuCategories } from "../../data/menu";
 import "./HomePage.css";
 
-const stack = [
-	{ name: "React", cat: "Web", color: "#61DAFB" },
-	{ name: "React Native", cat: "Mobile", color: "#61DAFB" },
-	{ name: "Expo", cat: "Mobile", color: "#1B1B1B" },
-	{ name: "TypeScript", cat: "Language", color: "#3178C6" },
-	{ name: "Vite", cat: "Build", color: "#646CFF" },
-	{ name: "React Router 7", cat: "Routing", color: "#F44250" },
-	{ name: "Express", cat: "Backend", color: "#68A063" },
-	{ name: "PostgreSQL", cat: "Database", color: "#336791" },
-	{ name: "JWT", cat: "Auth", color: "#D63AFF" },
-	{ name: "Stripe", cat: "Payments", color: "#635BFF" },
-	{ name: "Nodemailer", cat: "Email", color: "#0EA5E9" },
-	{ name: "Biome", cat: "Tooling", color: "#60CFAC" },
-	{ name: "Zod", cat: "Validation", color: "#F97316" },
-	{ name: "Render", cat: "Deploy", color: "#46E3B7" },
-];
+const facts: readonly string[] = ["100 % halal", "Cuisson au tandoor", "Menu midi à partir de 13 € en semaine", "Thali végétarien"];
 
-const prereqs = [
-	{
-		icon: "🌐",
-		label: "Google Chrome",
-		note: "Navigateur principal pour le dev",
-		type: "app",
-	},
-	{ icon: "📝", label: "VS Code", note: "Éditeur recommandé", type: "app" },
-	{
-		icon: "🟢",
-		label: "Node.js 20+",
-		note: "LTS - vérifie avec node --version",
-		type: "cmd",
-	},
-	{ icon: "📦", label: "npm", note: "Vérifie avec npm --version", type: "cmd" },
-	{ icon: "🔀", label: "Git", note: "Vérifie avec git --version", type: "cmd" },
-	{
-		icon: "🐳",
-		label: "Docker Desktop",
-		note: "Pour PostgreSQL en local",
-		type: "app",
-	},
-	{
-		icon: "🐘",
-		label: "PostgreSQL 15+",
-		note: "Via Docker ou installation directe",
-		type: "cmd",
-	},
-	{
-		icon: "🗄️",
-		label: "TablePlus",
-		note: "Client GUI pour la base de données",
-		type: "app",
-	},
-	{
-		icon: "📐",
-		label: "Biome",
-		note: "Extension VS Code - linting & formatting",
-		type: "ext",
-	},
-];
+const highlightedCategories: readonly MenuCategory[] = menuCategories.filter((category) => category.tone !== undefined);
 
 function HomePage(): ReactElement {
+	const { COMPANY } = constants;
+
 	return (
 		<>
 			<Seo
-				description="Découvrez une base de projet web et mobile organisée autour de React, TypeScript et des outils modernes."
-				path="/"
-				ogTitle={`${import.meta.env.VITE_APP_NAME} - Construire un monorepo web et mobile`}
-				ogDescription="Une structure de monorepo pour démarrer des projets web et mobile avec une architecture cohérente."
+				title="Restaurant indien halal à Saint-Nazaire"
+				description="Kohinoor, restaurant indien 100 % halal à Saint-Nazaire : samossa, sheesh kebab, saumon tikka et spécialités indiennes. Découvrez notre carte."
+				path={constants.ROUTE_HOME}
+				ogTitle={`${import.meta.env.VITE_APP_NAME} - Spécialités indiennes à Saint-Nazaire`}
+				ogDescription="Cuisine indienne halal, épices et cuisson au tandoori au cœur de Saint-Nazaire."
 				image="/og-image.webp"
 			/>
 			<main className="hp-home" id="main-content" tabIndex={-1}>
-				{/* HERO SECTION */}
-				<section className="hp-hero">
-					<div className="hp-hero__noise" aria-hidden="true" />
-					<div className="hp-hero__grid" aria-hidden="true" />
-					<header className="hp-hero__inner">
-						<span className="hp-badge">{import.meta.env.VITE_APP_NAME} · Monorepo · Web · Mobile · Full-stack</span>
-						<h1 className="hp-hero__title">
-							<span className="hp-hero__title-accent">{import.meta.env.VITE_APP_NAME}</span>
-							<br />
-							Le monorepo <br />
-							Web & Mobile
-							<br />
-							dont on a besoin.
+				{/* HERO */}
+				<section className="hp-hero" aria-labelledby="hp-hero-title">
+					<div className="hp-hero__flower hp-hero__flower--left" aria-hidden="true" />
+					<div className="hp-hero__flower hp-hero__flower--right" aria-hidden="true" />
+					<div className="hp-hero__arch">
+						<span className="hp-badge">100 % Halal certifié · Saint-Nazaire</span>
+						<h1 className="hp-hero__title" id="hp-hero-title">
+							<span className="hp-hero__name">{COMPANY.name}</span>
+							<span className="hp-hero__script">Spécialités indiennes</span>
 						</h1>
-						<p className="hp-hero__sub">Une structure claire pour concevoir et faire évoluer des applications web et mobile avec des outils modernes.</p>
-						<nav className="hp-hero__cta" aria-label="Navigation dans la page">
-							<a href="#about" className="hp-btn hp-btn--primary">
-								Découvrir le projet
+						<p className="hp-hero__sub">Épices, tandoori et recettes venues d'Inde, servis dans un décor chaleureux au centre de Saint-Nazaire.</p>
+						<div className="hp-hero__cta">
+							<Link to={constants.ROUTE_MENU} className="hp-btn hp-btn--primary">
+								Découvrir la carte
+							</Link>
+							<a href={COMPANY.phoneHref} className="hp-btn hp-btn--ghost">
+								Appeler le {COMPANY.phoneDisplay}
 							</a>
-							<a href="#stack" className="hp-btn hp-btn--ghost">
-								Découvrir la stack
-							</a>
-						</nav>
-						<dl className="hp-hero__stats">
-							<div className="hp-stat">
-								<dt className="hp-stat__lbl">Web</dt>
-								<dd className="hp-stat__num">React</dd>
-							</div>
-							<div className="hp-stat">
-								<dt className="hp-stat__lbl">Mobile</dt>
-								<dd className="hp-stat__num">Expo</dd>
-							</div>
-							<div className="hp-stat">
-								<dt className="hp-stat__lbl">Codebase</dt>
-								<dd className="hp-stat__num">1</dd>
-							</div>
-						</dl>
-					</header>
-				</section>
-
-				{/* ABOUT SECTION */}
-				<section className="hp-about" id="about">
-					<header className="hp-section-inner">
-						<p className="hp-eyebrow">C'est quoi {import.meta.env.VITE_APP_NAME} ?</p>
-						<h2>Une base claire pour vos projets web et mobile.</h2>
-					</header>
-					<div className="hp-section-inner">
-						<div className="hp-about__text">
-							<p>{import.meta.env.VITE_APP_NAME} est une base de projet web et mobile qui rassemble les applications et leurs packages partagés dans une structure unique.</p>
-							<p>L'objectif n'est pas uniquement d'écrire du code, mais de comprendre comment chaque couche s'articule (frontend, backend, base de données, infrastructure) et pourquoi elle est conçue ainsi.</p>
-							<p>Le monorepo fournit un launcher pour démarrer en local le frontend, le backend et la base de données. Un vérificateur contrôle l'intégrité du projet et génère un rapport d'audit.</p>
-							<p>Le monorepo {import.meta.env.VITE_APP_NAME} est directement réutilisable et s'adapte immédiatement à de futurs projets.</p>
-						</div>
-						<div className="hp-about__cards">
-							{[
-								{
-									icon: "🏗️",
-									title: "Une architecture modulaire",
-									desc: "Les applications et les packages sont regroupés dans un même monorepo.",
-								},
-								{
-									icon: "📱",
-									title: "Web et mobile",
-									desc: "Une base organisée pour les applications React et React Native.",
-								},
-								{
-									icon: "⌨️",
-									title: "TypeScript",
-									desc: "Des types partagés pour améliorer la cohérence du code.",
-								},
-								{
-									icon: "🛠️",
-									title: "Outils modernes",
-									desc: "Vite, Biome et les outils nécessaires au développement.",
-								},
-							].map((c) => (
-								<article className="hp-feature-card" key={c.title}>
-									<span className="hp-feature-card__icon" aria-hidden="true">
-										{c.icon}
-									</span>
-									<h3>{c.title}</h3>
-									<p>{c.desc}</p>
-								</article>
-							))}
 						</div>
 					</div>
 				</section>
 
-				{/* PREREQUISITES SECTION */}
-				<section className="hp-prereq">
-					<div className="hp-section-inner hp-section-inner--narrow">
-						<header>
-							<p className="hp-eyebrow">Avant de commencer</p>
-							<h2>Installation requise</h2>
+				{/* ABOUT */}
+				<section className="hp-about" id="restaurant">
+					<div className="hp-section-inner">
+						<header className="hp-section-head">
+							<p className="hp-eyebrow">Notre histoire</p>
+							<h2>Currys, biryanis et grillades au tandoor</h2>
 						</header>
-						<dl className="hp-prereq__grid">
-							{prereqs.map((p) => (
-								<div className="hp-prereq__item" key={p.label}>
-									<dt className="hp-prereq__label">
-										<span className="hp-prereq__icon" aria-hidden="true">
-											{p.icon}
-										</span>
-										<span className="hp-prereq__name">{p.label}</span>
-										<span className={`hp-prereq__tag hp-prereq__tag--${p.type}`}>{p.type === "cmd" ? "CLI" : p.type === "ext" ? "Extension" : "App"}</span>
-									</dt>
-									<dd className="hp-prereq__description">{p.note}</dd>
+						<div className="hp-about__layout">
+							<div className="hp-about__text">
+								{/* TODO : compléter avec l'histoire du restaurant (année d'ouverture, chef, origine de la famille) */}
+								<p>Au Kohinoor, la carte suit les recettes indiennes : currys de poulet, d'agneau ou de crevettes, biryanis au riz basmati et brochettes grillées au tandoor, le four traditionnel qui donne au poulet tikka et au sheesh kebab leur goût grillé.</p>
+								<p>Toute la viande est halal. Le midi en semaine, le menu rapide à 13 € comprend un plat tandoori, un raïta, du riz et un nan au fromage.</p>
+								<p>Le nom du restaurant vient du Koh-i-Noor, l'un des diamants les plus célèbres au monde.</p>
+								<ul className="hp-about__facts">
+									{facts.map((fact) => (
+										<li key={fact}>{fact}</li>
+									))}
+								</ul>
+							</div>
+							<div className="hp-about__photos">
+								<div className="hp-about__photo">
+									<Photo src="/images/restaurant/vegetarien.webp" alt="Assortiment de plats végétariens avec dal, chapati et gulab jamun" />
 								</div>
-							))}
-						</dl>
-						<aside className="hp-prereq__note">
-							<p>
-								Le reste est fourni dans le monorepo ou accessible en ligne.
-								<br /> <br />
-								Ce monorepo est optimisé pour un environnement Windows.
-								<br /> <br />
-								Certaines fonctionnalités peuvent avoir un comportement différent ou ne pas être fonctionnelles sur macOS/Linux.
-							</p>
-						</aside>
+								<div className="hp-about__photo">
+									<Photo src="/images/restaurant/biryani.webp" alt="Biryani à la viande, riz basmati et fruits secs" />
+								</div>
+								<div className="hp-about__photo">
+									<Photo src="/images/restaurant/grillades.webp" alt="Morceaux de viande grillés servis sur un nan" />
+								</div>
+								<div className="hp-about__photo">
+									<Photo src="/images/restaurant/curry.webp" alt="Curry de poulet aux noix de cajou" />
+								</div>
+							</div>
+						</div>
 					</div>
 				</section>
 
-				{/* TECH STACK SECTION */}
-				<section className="hp-stack" id="stack">
+				{/* FEATURED DISHES */}
+				<section className="hp-dishes" id="specialites">
 					<div className="hp-section-inner">
-						<header>
-							<p className="hp-eyebrow">Stack technique</p>
-							<h2>Des technos qui tiennent en production</h2>
+						<header className="hp-section-head hp-section-head--center">
+							<p className="hp-eyebrow">À la carte</p>
+							<h2>Un avant-goût de notre carte</h2>
+							<p className="hp-dishes__intro">Choisissez une catégorie pour la découvrir, ou parcourez la carte complète avec les pains, boissons et vins.</p>
 						</header>
-						<ul className="hp-stack__grid">
-							{stack.map((s) => (
-								<li key={s.name}>
-									<span className="hp-stack__pill" style={{ "--accent": s.color } as CSSProperties}>
-										<span className="hp-stack__pill-cat">{s.cat}</span>
-										<span className="hp-stack__pill-name">{s.name}</span>
-									</span>
+						<ul className="hp-cats">
+							{highlightedCategories.map((category) => (
+								<li key={category.id}>
+									<Link to={`${constants.ROUTE_MENU}#${category.id}`} className={`hp-cat hp-cat--${category.tone}`}>
+										<h3 className="hp-cat__name">
+											{category.label} <span className="hp-cat__en">{category.labelEn}</span>
+										</h3>
+										<p className="hp-cat__dishes">
+											{category.dishes
+												.filter((dish) => dish.supplement !== true)
+												.slice(0, 3)
+												.map((dish) => dish.name)
+												.join(", ")}
+										</p>
+										<div className="hp-cat__foot">
+											<p className="hp-cat__price">À partir de {formatPrice(getStartingPrice(category))}</p>
+											<span className="hp-cat__more">Voir sur la carte</span>
+										</div>
+									</Link>
 								</li>
 							))}
 						</ul>
+						<div className="hp-dishes__more">
+							<Link to={constants.ROUTE_MENU} className="hp-btn hp-btn--primary">
+								Voir toute la carte
+							</Link>
+						</div>
 					</div>
 				</section>
 
-				{/* CTA FINAL SECTION */}
+				{/* PRACTICAL INFO */}
+				<section className="hp-info" id="infos">
+					<div className="hp-section-inner">
+						<header className="hp-section-head">
+							<p className="hp-eyebrow">Nous trouver</p>
+							<h2>Rendez-nous visite</h2>
+						</header>
+						<div className="hp-info__layout">
+							<address className="hp-info__card">
+								<h3>Adresse</h3>
+								<p>
+									<a href={COMPANY.mapsUrl} target="_blank" rel="noopener noreferrer">
+										{COMPANY.street}
+										<br />
+										{COMPANY.postalCode} {COMPANY.city}
+									</a>
+								</p>
+								<h3>Téléphone</h3>
+								<p>
+									Fixe : <a href={COMPANY.phoneHref}>{COMPANY.phoneDisplay}</a>
+									<br />
+									Mobile : <a href={COMPANY.mobileHref}>{COMPANY.mobileDisplay}</a>
+								</p>
+								<h3>Horaires</h3>
+								<p>{COMPANY.hours}</p>
+							</address>
+							<div className="hp-info__map">
+								<iframe title={`Plan d'accès - ${COMPANY.name}`} src={COMPANY.mapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+							</div>
+						</div>
+					</div>
+				</section>
+
+				{/* CTA */}
 				<section className="hp-cta">
-					<div className="hp-cta__noise" aria-hidden="true" />
 					<div className="hp-section-inner hp-section-inner--narrow hp-cta__inner">
 						<header>
-							<h2>Démarrer un projet sur une base solide.</h2>
-							<p>Découvrez la stack technique et choisissez les outils adaptés à votre projet.</p>
+							<h2>Envie d'un voyage gustatif en Inde ?</h2>
+							<p>Appelez-nous ou parcourez la carte pour préparer votre repas.</p>
 						</header>
-						<nav aria-label="Découvrir la stack technique">
-							<a href="#stack" className="hp-btn hp-btn--primary hp-btn--lg">
-								Voir la stack technique
+						<div className="hp-cta__actions">
+							<Link to={constants.ROUTE_MENU} className="hp-btn hp-btn--gold hp-btn--lg">
+								Voir la carte
+							</Link>
+							<a href={COMPANY.phoneHref} className="hp-btn hp-btn--outline-light hp-btn--lg">
+								{COMPANY.phoneDisplay}
 							</a>
-						</nav>
+						</div>
 					</div>
 				</section>
 			</main>

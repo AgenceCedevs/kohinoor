@@ -2,8 +2,8 @@
 	position: sticky;
 	top: 0;
 	z-index: 50;
-	background: var(--bg2);
-	border-bottom: 1px solid var(--border);
+	background: var(--accent-dark);
+	border-bottom: 3px dotted var(--saffron);
 }
 
 .header__inner {
@@ -14,19 +14,6 @@
 	min-height: var(--header-h);
 }
 
-.header__logo {
-	display: block;
-	width: 150px;
-	height: 56px;
-	text-decoration: none;
-}
-
-.header__logo img {
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
-}
-
 .header__nav {
 	display: flex;
 	align-items: center;
@@ -35,7 +22,7 @@
 
 .header__list {
 	display: flex;
-	gap: 1.75rem;
+	gap: 1.5rem;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -47,14 +34,25 @@
 	min-height: 2.75rem;
 	padding-block: 0.4rem;
 	border-bottom: 3px solid transparent;
-	color: inherit;
+	color: var(--bg);
 	font-weight: 600;
 	text-decoration: none;
+	transition: border-color 0.18s ease;
 }
 
 .header__link:hover,
 .header__link--active {
-	border-bottom-color: var(--accent);
+	border-bottom-color: var(--gold);
+}
+
+.header__cta {
+	background: var(--gold);
+	color: var(--accent-dark);
+	border-radius: 999px;
+}
+
+.header__cta:hover {
+	background: #ffd84a;
 }
 
 .header__burger {
@@ -67,7 +65,7 @@
 	padding: 10px;
 	border: 0;
 	border-radius: 8px;
-	background: var(--accent);
+	background: var(--gold);
 	cursor: pointer;
 }
 
@@ -75,16 +73,11 @@
 	display: block;
 	height: 3px;
 	border-radius: 2px;
-	background: var(--white);
+	background: var(--accent-dark);
 }
 
 /* Tablette et mobile : menu burger (jusqu'à 1023px) */
 @media (max-width: 1023px) {
-	.header__logo {
-		width: 130px;
-		height: 48px;
-	}
-
 	.header__burger {
 		display: flex;
 	}
@@ -101,8 +94,8 @@
 		padding: 1.25rem 1.25rem 1.5rem;
 		max-height: calc(100svh - var(--header-h));
 		overflow-y: auto;
-		background: var(--bg2);
-		border-bottom: 1px solid var(--border);
+		background: var(--accent-dark);
+		border-bottom: 3px dotted var(--saffron);
 	}
 
 	.header__nav--open {
@@ -117,12 +110,18 @@
 	.header__link {
 		display: block;
 		padding: 0.75rem 0;
-		border-bottom: 1px solid var(--border);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 		font-size: 1.1rem;
 	}
 
 	.header__link--active {
-		color: var(--accent);
-		border-bottom-color: var(--border);
+		color: var(--gold);
+		border-bottom-color: rgba(255, 255, 255, 0.16);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.header__link {
+		transition: none;
 	}
 }

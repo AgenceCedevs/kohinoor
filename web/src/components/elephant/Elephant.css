@@ -1,0 +1,45 @@
+.elephant {
+	display: block;
+	width: 100%;
+	height: auto;
+	--elephant-body: #1d0b14;
+	--elephant-ear: #2c1020;
+	--elephant-eye: #fff6ec;
+	--elephant-tusk: #fff6ec;
+}
+
+.elephant--light {
+	--elephant-body: #fff6ec;
+	--elephant-ear: #f1d2b2;
+	--elephant-eye: #1d0b14;
+	--elephant-tusk: #f7c61a;
+}
+
+.elephant__fill {
+	fill: var(--elephant-body);
+}
+
+.elephant__line {
+	fill: none;
+	stroke: var(--elephant-body);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.elephant__ear {
+	fill: var(--elephant-ear);
+	stroke: #d62a7e;
+	stroke-width: 3;
+}
+
+.elephant__eye {
+	fill: var(--elephant-eye);
+}
+
+.elephant__pupil {
+	fill: var(--elephant-body);
+}
+
+.elephant__tusk {
+	fill: var(--elephant-tusk);
+}

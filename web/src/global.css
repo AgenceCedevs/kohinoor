@@ -2,24 +2,31 @@
    TOKENS
 ────────────────────────────────────────── */
 :root {
-	/* Colors */
-	--accent: #006666;
-	--accent-dark: #005959;
-	--accent-mid: #009999;
-	--accent-light: #e0f0f0;
-	--accent-glow: rgba(0, 102, 102, 0.12);
+	/* Colors - palette Kohinoor (bordeaux, safran, or) */
+	--accent: #7a1a3a;
+	--accent-dark: #5c1229;
+	--accent-mid: #a02a52;
+	--accent-light: #f9e6ec;
+	--accent-glow: rgba(122, 26, 58, 0.22);
+	--saffron: #f08a1c;
+	--saffron-dark: #a85a00;
+	--saffron-light: #fde3c2;
+	--saffron-soft: rgba(240, 138, 28, 0.35);
+	--gold: #f7c61a;
+	--pink: #d62a7e;
+	--purple: #5d2d8a;
 
 	/* Backgrounds */
-	--bg: #f7fafa;
-	--bg2: #ffffff;
-	--bg3: #eef5f5;
+	--bg: #fff6ec;
+	--bg2: #fffdf9;
+	--bg3: #fde8d3;
 
 	/* Borders */
-	--border: #ddeaea;
+	--border: #f1d5b8;
 
 	/* Text */
-	--text: #0f1f1f;
-	--muted: #5a7070;
+	--text: #2a0f17;
+	--muted: #6e4d56;
 	--white: #ffffff;
 
 	/* Layout */
@@ -138,6 +145,12 @@ h3 {
 ────────────────────────────────────────── */
 html {
 	scroll-padding-top: var(--header-h);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html.is-smooth-scroll {
+		scroll-behavior: smooth;
+	}
 }
 
 .container {

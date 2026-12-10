@@ -12,6 +12,11 @@ function LocalBusinessSchema(): ReactElement {
 		url: siteUrl.toString(),
 		image: new URL(COMPANY.image, siteUrl).toString(),
 		hasMap: COMPANY.mapsUrl,
+		geo: {
+			"@type": "GeoCoordinates",
+			latitude: COMPANY.latitude,
+			longitude: COMPANY.longitude,
+		},
 		telephone: COMPANY.phoneSchema,
 		email: COMPANY.email,
 		address: {

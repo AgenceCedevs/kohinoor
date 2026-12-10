@@ -1,0 +1,21 @@
+.photo {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.photo--fallback {
+	display: grid;
+	place-items: center;
+	background-color: var(--saffron-light);
+	background-image: radial-gradient(var(--saffron-soft) 1.4px, transparent 1.6px);
+	background-size: 22px 22px;
+}
+
+.photo__elephant {
+	width: 62%;
+	max-width: 220px;
+	--elephant-body: var(--accent);
+	opacity: 0.9;
+}
