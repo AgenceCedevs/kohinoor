@@ -5,6 +5,7 @@ Question Client
 - relier le ml et cgu client
 - psi du site
 - relecture manuel cgu et ml
+
 ---
 
 details des menus
@@ -17,12 +18,12 @@ Cedevs
 - envoyer mail avec lin visio et mandat
 - mettre a jour le export_writings_all
 
-
 Bonjour,
 
 Pour finaliser votre site et ses mentions légales, pourriez-vous me transmettre les informations suivantes ? Un extrait Kbis récent répondrait à une bonne partie des questions.
 
 SOCIÉTÉ (merci de joindre le Kbis)
+
 1. Raison sociale exacte et forme juridique (SARL ?)
 2. Montant du capital social
 3. Numéro SIRET complet (14 chiffres) du restaurant
