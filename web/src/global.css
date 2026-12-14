@@ -31,8 +31,6 @@
 
 	/* Layout */
 	--radius: 12px;
-	--spacing-sm: 1rem;
-	--spacing-md: 2rem;
 	--header-h: 80px;
 	--container: 1180px;
 
@@ -208,8 +206,6 @@ html {
 ============================================================================= */
 @media (max-width: 767px) {
 	:root {
-		--spacing-sm: 0.75rem;
-		--spacing-md: 1rem;
 		--header-h: 64px;
 	}
 }

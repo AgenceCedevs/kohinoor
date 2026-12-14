@@ -89,9 +89,9 @@ function MenuPage(): ReactElement {
 							<ul className="mp-tabs__list">
 								{visibleCategories.map((category) => (
 									<li key={category.id}>
-										<a className={category.tone ? `mp-tabs__link mp-tabs__link--${category.tone}` : "mp-tabs__link"} href={`#${category.id}`}>
+										<Link className={category.tone ? `mp-tabs__link mp-tabs__link--${category.tone}` : "mp-tabs__link"} to={`#${category.id}`}>
 											{category.label}
-										</a>
+										</Link>
 									</li>
 								))}
 							</ul>
@@ -101,14 +101,17 @@ function MenuPage(): ReactElement {
 					{visibleCategories.map((category) => (
 						<section className="mp-category" id={category.id} key={category.id} aria-labelledby={`${category.id}-title`}>
 							<h2 className="mp-category__title" id={`${category.id}-title`}>
-								{category.label} <span className="mp-category__en">/ {category.labelEn}</span>
+								{category.label}{" "}
+								<span className="mp-category__en" lang="en">
+									/ {category.labelEn}
+								</span>
 							</h2>
 							<ul className="mp-list">
 								{category.dishes.map((dish) => (
 									<li className={`mp-dish${dish.image ? " mp-dish--photo" : ""}`} key={dish.name}>
 										{dish.image && (
 											<div className="mp-dish__photo">
-												<Photo src={dish.image.src} alt={dish.image.alt} />
+												<Photo src={dish.image.src} alt={dish.image.alt} width={96} height={96} />
 											</div>
 										)}
 										<div className="mp-dish__body">
@@ -132,13 +135,13 @@ function MenuPage(): ReactElement {
 					))}
 
 					<aside className="mp-contact">
-						<p className="mp-contact__text">Une question sur la carte ? Appelez-nous.</p>
+						<p className="mp-contact__text">Une question sur la carte&nbsp;? Appelez-nous.</p>
 						<div className="mp-contact__actions">
 							<a href={COMPANY.phoneHref} className="mp-btn mp-btn--primary">
 								{COMPANY.phoneDisplay}
 							</a>
 							<Link to={constants.ROUTE_HOME} className="mp-btn mp-btn--ghost">
-								Retour à l'accueil
+								Retour à l’accueil
 							</Link>
 						</div>
 					</aside>

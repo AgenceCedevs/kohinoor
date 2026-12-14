@@ -19,6 +19,8 @@ function LocalBusinessSchema(): ReactElement {
 		},
 		telephone: COMPANY.phoneSchema,
 		email: COMPANY.email,
+		priceRange: COMPANY.priceRange,
+		areaServed: COMPANY.areaServed,
 		address: {
 			"@type": "PostalAddress",
 			streetAddress: COMPANY.street,
@@ -26,7 +28,6 @@ function LocalBusinessSchema(): ReactElement {
 			addressLocality: COMPANY.city,
 			addressCountry: COMPANY.countryCode,
 		},
-		openingHours: COMPANY.openingHours.map(({ days, opens, closes }) => `${days} ${opens}-${closes}`),
 		openingHoursSpecification: COMPANY.openingHours.map(({ dayOfWeek, opens, closes }) => ({
 			"@type": "OpeningHoursSpecification",
 			dayOfWeek,

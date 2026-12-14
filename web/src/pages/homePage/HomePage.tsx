@@ -56,7 +56,6 @@ function HomePage(): ReactElement {
 						</header>
 						<div className="hp-about__layout">
 							<div className="hp-about__text">
-								{/* TODO : compléter avec l'histoire du restaurant (année d'ouverture, chef, origine de la famille) */}
 								<p>Au Kohinoor, la carte suit les recettes indiennes : currys de poulet, d'agneau ou de crevettes, biryanis au riz basmati et brochettes grillées au tandoor, le four traditionnel qui donne au poulet tikka et au sheesh kebab leur goût grillé.</p>
 								<p>Toute la viande est halal. Le midi en semaine, le menu rapide à 13 € comprend un plat tandoori, un raïta, du riz, un nan au fromage et un légume au choix.</p>
 								<p>Le nom du restaurant vient du Koh-i-Noor, l'un des diamants les plus célèbres au monde.</p>
@@ -68,16 +67,16 @@ function HomePage(): ReactElement {
 							</div>
 							<div className="hp-about__photos">
 								<div className="hp-about__photo">
-									<Photo src="/images/restaurant/vegetarien.webp" alt="Assortiment de plats végétariens avec dal, chapati et gulab jamun" />
+									<Photo src="/images/restaurant/vegetarien.webp" srcSet="/images/restaurant/vegetarien-400.webp 400w, /images/restaurant/vegetarien.webp 800w" sizes="(max-width: 1023px) 45vw, 270px" width={800} height={600} alt="Assortiment de plats végétariens avec dal, chapati et gulab jamun" />
 								</div>
 								<div className="hp-about__photo">
-									<Photo src="/images/restaurant/biryani.webp" alt="Biryani à la viande, riz basmati et fruits secs" />
+									<Photo src="/images/restaurant/biryani.webp" srcSet="/images/restaurant/biryani-400.webp 400w, /images/restaurant/biryani.webp 800w" sizes="(max-width: 1023px) 45vw, 270px" width={800} height={600} alt="Biryani à la viande, riz basmati et fruits secs" />
 								</div>
 								<div className="hp-about__photo">
-									<Photo src="/images/restaurant/grillades.webp" alt="Morceaux de viande grillés servis sur un nan" />
+									<Photo src="/images/restaurant/grillades.webp" srcSet="/images/restaurant/grillades-400.webp 400w, /images/restaurant/grillades.webp 800w" sizes="(max-width: 1023px) 45vw, 270px" width={800} height={600} alt="Morceaux de viande grillés servis sur un nan" />
 								</div>
 								<div className="hp-about__photo">
-									<Photo src="/images/restaurant/curry.webp" alt="Curry de poulet aux noix de cajou" />
+									<Photo src="/images/restaurant/curry.webp" srcSet="/images/restaurant/curry-400.webp 400w, /images/restaurant/curry.webp 800w" sizes="(max-width: 1023px) 45vw, 270px" width={800} height={600} alt="Curry de poulet aux noix de cajou" />
 								</div>
 							</div>
 						</div>
@@ -102,7 +101,10 @@ function HomePage(): ReactElement {
 								<li key={category.id}>
 									<Link to={`${constants.ROUTE_MENU}#${category.id}`} className={`hp-cat hp-cat--${category.tone}`}>
 										<h3 className="hp-cat__name">
-											{category.label} <span className="hp-cat__en">{category.labelEn}</span>
+											{category.label}{" "}
+											<span className="hp-cat__en" lang="en">
+												{category.labelEn}
+											</span>
 										</h3>
 										<p className="hp-cat__dishes">
 											{category.dishes
@@ -135,7 +137,7 @@ function HomePage(): ReactElement {
 							<h2>Rendez-nous visite</h2>
 						</header>
 						<div className="hp-info__layout">
-							<address className="hp-info__card">
+							<div className="hp-info__card">
 								<h3>Adresse</h3>
 								<p>
 									<a href={COMPANY.mapsUrl} target="_blank" rel="noopener noreferrer">
@@ -152,7 +154,7 @@ function HomePage(): ReactElement {
 								</p>
 								<h3>Horaires</h3>
 								<p>{COMPANY.hours}</p>
-							</address>
+							</div>
 							<div className="hp-info__map">
 								<iframe title={`Plan d'accès - ${COMPANY.name}`} src={COMPANY.mapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
 							</div>

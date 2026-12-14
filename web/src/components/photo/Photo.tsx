@@ -8,9 +8,13 @@ type PhotoProps = {
 	alt: string;
 	className?: string;
 	loading?: "lazy" | "eager";
+	width?: number;
+	height?: number;
+	srcSet?: string;
+	sizes?: string;
 };
 
-function Photo({ src, alt, className, loading = "lazy" }: PhotoProps): ReactElement {
+function Photo({ src, alt, className, loading = "lazy", width, height, srcSet, sizes }: PhotoProps): ReactElement {
 	const [failed, setFailed] = useState<boolean>(false);
 	const classes = ["photo", className ?? ""].filter(Boolean).join(" ");
 
@@ -22,7 +26,7 @@ function Photo({ src, alt, className, loading = "lazy" }: PhotoProps): ReactElem
 		);
 	}
 
-	return <img className={classes} src={src} alt={alt} loading={loading} decoding="async" onError={() => setFailed(true)} />;
+	return <img className={classes} src={src} srcSet={srcSet} sizes={sizes} alt={alt} width={width} height={height} loading={loading} decoding="async" onError={() => setFailed(true)} />;
 }
 
 export default Photo;

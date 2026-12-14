@@ -46,16 +46,6 @@
 	text-decoration: underline;
 }
 
-.footer__brand .btn--primary {
-	background: var(--gold);
-	color: var(--accent-dark);
-	border-radius: 999px;
-}
-
-.footer__brand .btn--primary:hover {
-	background: #ffd84a;
-}
-
 .footer__legal-button {
 	padding: 0;
 	border: 0;
@@ -105,9 +95,5 @@
 		grid-template-columns: 1fr;
 		gap: 2rem;
 		padding-block: 3rem 2rem;
-	}
-
-	.footer__brand .btn {
-		width: 100%;
 	}
 }

@@ -75,13 +75,6 @@
 	}
 }
 
-@media (min-width: 768px) {
-	.legal-modal p,
-	.legal-modal ul {
-		text-align: justify;
-	}
-}
-
 @media (min-width: 768px) and (max-width: 1023px) {
 	.legal-modal {
 		width: min(100% - 3rem, 720px);

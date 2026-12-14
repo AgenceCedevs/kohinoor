@@ -120,6 +120,10 @@
 	transform: translateY(-2px);
 }
 
+.nf__btn:focus-visible {
+	outline-color: var(--accent-dark);
+}
+
 .nf__btn--ghost {
 	border-color: var(--saffron);
 	background: var(--bg2);
@@ -138,6 +142,9 @@
 }
 
 .nf__phone a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
 	color: var(--accent);
 	font-weight: 700;
 }

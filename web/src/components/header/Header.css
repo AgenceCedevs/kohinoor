@@ -11,7 +11,7 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 1.5rem;
-	min-height: var(--header-h);
+	min-height: calc(var(--header-h) - 3px);
 }
 
 .header__nav {
@@ -120,6 +120,12 @@
 	}
 }
 
+.header__burger:focus-visible {
+	outline-color: var(--gold);
+}
+.header__cta:focus-visible {
+	outline-color: var(--bg);
+}
 @media (prefers-reduced-motion: reduce) {
 	.header__link {
 		transition: none;

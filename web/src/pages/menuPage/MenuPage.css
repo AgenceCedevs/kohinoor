@@ -129,28 +129,24 @@
 	background: var(--saffron-light);
 }
 
-/* Couleur 1 : Menus */
 .mp-tabs__link.mp-tabs__link--menus {
 	border-color: var(--accent);
 	background: var(--accent);
 	color: var(--white);
 }
 
-/* Couleur 2 : Entrées */
 .mp-tabs__link.mp-tabs__link--starters {
 	border-color: var(--saffron);
 	background: var(--saffron);
 	color: var(--accent-dark);
 }
 
-/* Couleur 3 : Plats */
 .mp-tabs__link.mp-tabs__link--mains {
 	border-color: var(--gold);
 	background: var(--gold);
 	color: var(--accent-dark);
 }
 
-/* Couleur 4 : Desserts */
 .mp-tabs__link.mp-tabs__link--desserts {
 	border-color: var(--pink);
 	background: var(--pink);
@@ -161,7 +157,7 @@
 .mp-tabs__link--starters:hover,
 .mp-tabs__link--mains:hover,
 .mp-tabs__link--desserts:hover {
-	filter: brightness(0.9);
+	filter: brightness(0.95);
 }
 
 /* ── CATEGORY ── */
@@ -236,7 +232,6 @@
 }
 
 .mp-dish__leader {
-	flex: 1;
 	min-width: 1rem;
 	border-bottom: 2px dotted var(--saffron);
 	transform: translateY(-0.3rem);
@@ -247,7 +242,7 @@
 	font-family: var(--font-title);
 	font-size: 1.4rem;
 	font-weight: 700;
-	white-space: nowrap;
+	text-align: right;
 	color: var(--text);
 }
 
@@ -265,13 +260,12 @@
 	color: var(--muted);
 }
 
-/* ── SERVICE (à emporter) ── */
+/* ── SERVICE (sur place / à emporter) ── */
 .mp-dish__services {
 	display: inline-flex;
 	flex-wrap: wrap;
 	align-self: center;
 	gap: 0.35rem;
-	flex-shrink: 0;
 	grid-column: 1 / -1;
 	justify-self: start;
 }
@@ -283,7 +277,6 @@
 	padding: 0.2rem 0.7rem;
 	border: 2px solid var(--accent);
 	border-radius: 999px;
-	font-family: var(--font-sans);
 	font-size: 0.72rem;
 	font-weight: 700;
 	letter-spacing: 0.06em;
@@ -376,6 +369,16 @@
 
 .mp-btn--primary:hover {
 	background: #ffd84a;
+}
+
+.mp-tabs__link--menus:focus-visible,
+.mp-tabs__link--desserts:focus-visible,
+.mp-legend .mp-dish__service[aria-pressed="true"]:focus-visible {
+	outline-color: var(--accent-dark);
+}
+
+.mp-btn--primary:focus-visible {
+	outline-color: var(--white);
 }
 
 .mp-btn--ghost {
