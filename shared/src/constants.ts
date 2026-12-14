@@ -65,7 +65,7 @@ export const constants = {
 	},
 	NAV_LINKS: [
 		{ label: "Notre histoire", to: `${routes.ROUTE_HOME}#restaurant` },
-		{ label: "Spécialités", to: `${routes.ROUTE_HOME}#specialites` },
+		{ label: "Nous découvrir", to: `${routes.ROUTE_HOME}#specialites` },
 		{ label: "Nous contacter", to: `${routes.ROUTE_HOME}#infos` },
 		{ label: "La carte", to: routes.ROUTE_MENU },
 	] as readonly { label: string; to: string }[],

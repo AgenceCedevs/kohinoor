@@ -40,7 +40,6 @@
 	--font-sans: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
 	--font-title: "Barlow Condensed", "Barlow", system-ui, sans-serif;
 	--font-script: "Caveat", "Segoe Script", cursive;
-	--font-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
 }
 
 /* ──────────────────────────────────────────
@@ -172,9 +171,6 @@ html {
 	line-height: 1.2;
 	text-decoration: none;
 	cursor: pointer;
-	transition:
-		background-color 0.18s ease,
-		color 0.18s ease;
 }
 
 .btn--primary {

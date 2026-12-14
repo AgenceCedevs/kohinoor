@@ -1,5 +1,7 @@
+import barlowUrl from "@fontsource/barlow/files/barlow-latin-400-normal.woff2?url";
 import type { ReactElement } from "react";
 import React from "react";
+import { preload } from "react-dom";
 import { createRoot } from "react-dom/client";
 import "@fontsource/barlow/latin-400.css";
 import "@fontsource/barlow/latin-600.css";
@@ -20,5 +22,12 @@ const app: ReactElement = (
 		<App />
 	</React.StrictMode>
 );
+
+preload(barlowUrl, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+
+// Retire les balises SEO statiques ou prérendues : React les recrée.
+for (const element of document.head.querySelectorAll('title, meta[name="description"], meta[name="robots"], link[rel="canonical"], meta[property^="og:"]')) {
+	element.remove();
+}
 
 createRoot(rootElement).render(app);

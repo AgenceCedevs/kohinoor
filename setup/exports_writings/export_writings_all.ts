@@ -11,10 +11,11 @@ const outputPath = path.join(__dirname, outputFileName);
 const projectRoot = process.cwd();
 
 // ── EXCLUSIONS INTELLIGENTES ──
-const excludedPaths = [path.join(projectRoot, "setup")];
-const excludedFiles = [".DS_Store", "npm-debug.log", outputFileName, "package-lock.json", ".env", ".env.sample"];
+const excludedPaths = [path.join(projectRoot, "setup", "exports_writings")];
+const allowedHiddenEntries = [".github", ".gitignore", ".env.sample"];
+const excludedFiles = [".DS_Store", "npm-debug.log", outputFileName, "package-lock.json", ".env"];
 const excludedExtensions = [".tsbuildinfo", ".log", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf", ".zip"];
-const excludedFolders = ["node_modules", "dist", "build", ".git", ".github", ".vscode", "public", "assets", "__pycache__", ".next", ".nuxt", "out", "coverage"];
+const excludedFolders = ["node_modules", "dist", "build", ".git", ".vscode", "public", "assets", "__pycache__", ".next", ".nuxt", "out", "coverage"];
 
 function detectLanguage(file: string): string {
 	const ext = path.extname(file).slice(1).toLowerCase();
@@ -56,7 +57,7 @@ function isExcluded(filePath: string): boolean {
 	}
 
 	// Vérifier les fichiers cachés
-	if (parts.some((part) => part.startsWith("."))) {
+	if (parts.some((part) => part.startsWith(".") && !allowedHiddenEntries.includes(part))) {
 		return true;
 	}
 

@@ -1,17 +1,40 @@
 import { constants } from "@shared";
 import type { ReactElement } from "react";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import Elephant from "../../components/elephant/Elephant";
 import Photo from "../../components/photo/Photo";
 import Seo from "../../components/seo/Seo";
-import { formatDishPrice, menuCategories } from "../../data/menu";
+import type { Dish, MenuCategory } from "../../data/menu";
+import { formatDishPrice, isDineIn, isTakeaway, menuCategories } from "../../data/menu";
 import "./MenuPage.css";
+
+type ServiceFilter = "all" | "dine-in" | "takeaway";
 
 function MenuPage(): ReactElement {
 	const { COMPANY } = constants;
 	const pageRef = useRef<HTMLElement>(null);
 	const tabsRef = useRef<HTMLElement>(null);
+	const [serviceFilter, setServiceFilter] = useState<ServiceFilter>("all");
+
+	const matchesFilter = (dish: Dish): boolean => {
+		if (serviceFilter === "dine-in") {
+			return isDineIn(dish);
+		}
+		if (serviceFilter === "takeaway") {
+			return isTakeaway(dish);
+		}
+		return true;
+	};
+
+	const visibleCategories: readonly MenuCategory[] = menuCategories.flatMap((category) => {
+		const dishes: readonly Dish[] = category.dishes.filter(matchesFilter);
+		return dishes.length > 0 ? [{ ...category, dishes }] : [];
+	});
+
+	const selectFilter = (filter: ServiceFilter): void => {
+		setServiceFilter(filter);
+	};
 
 	useLayoutEffect(() => {
 		const page = pageRef.current;
@@ -50,10 +73,21 @@ function MenuPage(): ReactElement {
 				</header>
 
 				<div className="mp-container">
-					{menuCategories.length > 1 && (
+					<fieldset className="mp-legend" aria-label="Filtrer les plats par service">
+						<button type="button" className="mp-dish__service mp-dish__service--dine-in" aria-pressed={serviceFilter === "all"} onClick={() => selectFilter("all")}>
+							Tous
+						</button>
+						<button type="button" className="mp-dish__service mp-dish__service--dine-in" aria-pressed={serviceFilter === "dine-in"} onClick={() => selectFilter("dine-in")}>
+							Sur place
+						</button>
+						<button type="button" className="mp-dish__service mp-dish__service--takeaway" aria-pressed={serviceFilter === "takeaway"} onClick={() => selectFilter("takeaway")}>
+							À emporter
+						</button>
+					</fieldset>
+					{visibleCategories.length > 1 && (
 						<nav ref={tabsRef} className="mp-tabs" aria-label="Catégories de la carte">
 							<ul className="mp-tabs__list">
-								{menuCategories.map((category) => (
+								{visibleCategories.map((category) => (
 									<li key={category.id}>
 										<a className={category.tone ? `mp-tabs__link mp-tabs__link--${category.tone}` : "mp-tabs__link"} href={`#${category.id}`}>
 											{category.label}
@@ -64,7 +98,7 @@ function MenuPage(): ReactElement {
 						</nav>
 					)}
 
-					{menuCategories.map((category) => (
+					{visibleCategories.map((category) => (
 						<section className="mp-category" id={category.id} key={category.id} aria-labelledby={`${category.id}-title`}>
 							<h2 className="mp-category__title" id={`${category.id}-title`}>
 								{category.label} <span className="mp-category__en">/ {category.labelEn}</span>
@@ -79,11 +113,16 @@ function MenuPage(): ReactElement {
 										)}
 										<div className="mp-dish__body">
 											<div className="mp-dish__head">
+												<span className="mp-dish__services">
+													{isDineIn(dish) && <span className="mp-dish__service mp-dish__service--dine-in">Sur place</span>}
+													{isTakeaway(dish) && <span className="mp-dish__service mp-dish__service--takeaway">À emporter</span>}
+												</span>
 												<h3 className="mp-dish__name">{dish.name}</h3>
 												<span className="mp-dish__leader" aria-hidden="true" />
 												<p className="mp-dish__price">{formatDishPrice(dish)}</p>
 											</div>
 											{dish.note && <p className="mp-dish__note">{dish.note}</p>}
+
 											{dish.description && <p className="mp-dish__desc">{dish.description}</p>}
 										</div>
 									</li>

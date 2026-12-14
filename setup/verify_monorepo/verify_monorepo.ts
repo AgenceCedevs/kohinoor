@@ -763,7 +763,7 @@ jobs:
         run: npm run build:shared
 
       - name: Build web
-        run: npm run build -w web
+       run: npm run build -w web\n        env:\n          VITE_APP_NAME: \${{ vars.VITE_APP_NAME }}\n          VITE_APP_URL: \${{ vars.VITE_APP_URL }}
 
       - name: Build server
         run: npm run build -w server
