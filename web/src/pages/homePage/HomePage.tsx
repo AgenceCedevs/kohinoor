@@ -67,16 +67,16 @@ function HomePage(): ReactElement {
 							</div>
 							<div className="hp-about__photos">
 								<div className="hp-about__photo">
-									<Photo src="/images/restaurant/vegetarien.webp" srcSet="/images/restaurant/vegetarien-400.webp 400w, /images/restaurant/vegetarien.webp 800w" sizes="(max-width: 1023px) 45vw, 270px" width={800} height={600} alt="Assortiment de plats végétariens avec dal, chapati et gulab jamun" />
+									<Photo src="/images/restaurant/vegetarien.webp" width={800} height={600} alt="Assortiment de plats végétariens avec dal, chapati et gulab jamun" />
 								</div>
 								<div className="hp-about__photo">
-									<Photo src="/images/restaurant/biryani.webp" srcSet="/images/restaurant/biryani-400.webp 400w, /images/restaurant/biryani.webp 800w" sizes="(max-width: 1023px) 45vw, 270px" width={800} height={600} alt="Biryani à la viande, riz basmati et fruits secs" />
+									<Photo src="/images/restaurant/biryani.webp" width={800} height={600} alt="Biryani à la viande, riz basmati et fruits secs" />
 								</div>
 								<div className="hp-about__photo">
-									<Photo src="/images/restaurant/grillades.webp" srcSet="/images/restaurant/grillades-400.webp 400w, /images/restaurant/grillades.webp 800w" sizes="(max-width: 1023px) 45vw, 270px" width={800} height={600} alt="Morceaux de viande grillés servis sur un nan" />
+									<Photo src="/images/restaurant/grillades.webp" width={800} height={600} alt="Morceaux de viande grillés servis sur un nan" />
 								</div>
 								<div className="hp-about__photo">
-									<Photo src="/images/restaurant/curry.webp" srcSet="/images/restaurant/curry-400.webp 400w, /images/restaurant/curry.webp 800w" sizes="(max-width: 1023px) 45vw, 270px" width={800} height={600} alt="Curry de poulet aux noix de cajou" />
+									<Photo src="/images/restaurant/curry.webp" width={800} height={600} alt="Curry de poulet aux noix de cajou" />
 								</div>
 							</div>
 						</div>

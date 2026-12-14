@@ -22,7 +22,9 @@ function Mentions({ titleId }: LegalContentProps): ReactElement {
 			<h3>1. Édition du site</h3>
 			<p>En vertu de l'article 1-1 de la loi n°&nbsp;2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, il est précisé l'identité des intervenants du site.</p>
 			<address>
-				<strong>Raison sociale&nbsp;:</strong> {constants.COMPANY.name}
+				<strong>Raison sociale&nbsp;:</strong> {constants.COMPANY.legalName}
+				<br />
+				<strong>Nom commercial&nbsp;:</strong> {constants.COMPANY.name}
 				<br />
 				<strong>Forme juridique&nbsp;:</strong> {constants.COMPANY.legalForm}
 				<br />
@@ -39,8 +41,6 @@ function Mentions({ titleId }: LegalContentProps): ReactElement {
 				<strong>N° de TVA intracommunautaire&nbsp;:</strong> {constants.COMPANY.vatNumber}
 				<br />
 				<strong>Directeur de la publication&nbsp;:</strong> {constants.COMPANY.publicationDirector}
-				<br />
-				<strong>Assurance responsabilité civile professionnelle&nbsp;:</strong> {constants.COMPANY.insuranceProvider}, contrat n°&nbsp;{constants.COMPANY.insuranceContract}, couverture&nbsp;: {constants.COMPANY.insuranceCoverage}
 				<br />
 				<strong>Contact&nbsp;:</strong> <a href={`mailto:${constants.COMPANY.email}`}>{constants.COMPANY.email}</a> | {constants.COMPANY.phoneDisplay}
 			</address>
@@ -74,7 +74,7 @@ function Mentions({ titleId }: LegalContentProps): ReactElement {
 			<h3>7. Données personnelles et RGPD</h3>
 			<p>Conformément au règlement (UE) 2016/679 du 27 avril 2016 (RGPD) et à la loi Informatique et Libertés n°&nbsp;78-17 du 6 janvier 1978 modifiée, vous disposez de droits sur vos données personnelles.</p>
 			<p>
-				<strong>Responsable du traitement&nbsp;:</strong> {constants.COMPANY.name}, {constants.COMPANY.street}, {constants.COMPANY.postalCode} {constants.COMPANY.city}. Contact&nbsp;: <a href={`mailto:${constants.COMPANY.email}`}>{constants.COMPANY.email}</a>
+				<strong>Responsable du traitement&nbsp;:</strong> {constants.COMPANY.legalName} ({constants.COMPANY.name}), {constants.COMPANY.street}, {constants.COMPANY.postalCode} {constants.COMPANY.city}. Contact&nbsp;: <a href={`mailto:${constants.COMPANY.email}`}>{constants.COMPANY.email}</a>
 			</p>
 			<p>
 				<strong>Données collectées et finalités&nbsp;:</strong> lorsque vous nous contactez par e-mail ou par téléphone, nous traitons les informations que vous nous communiquez (nom, coordonnées, contenu de votre message). Ces données sont utilisées exclusivement pour :
@@ -157,7 +157,9 @@ function Cgu({ titleId }: LegalContentProps): ReactElement {
 				Les présentes Conditions Générales d'Utilisation («&nbsp;CGU&nbsp;») définissent les modalités d'accès et d'utilisation du site {constants.COMPANY.name} (ci-après le «&nbsp;site&nbsp;»). Est désignée comme «&nbsp;utilisateur&nbsp;» toute personne qui accède au site ou l'utilise. L'accès et l'utilisation du site
 				impliquent l'acceptation sans réserve des présentes CGU.
 			</p>
-			<p>Le site est édité par {constants.COMPANY.name} (ci-après l'«&nbsp;éditeur&nbsp;»), dont les coordonnées figurent dans les mentions légales du site.</p>
+			<p>
+				Le site est édité par la société {constants.COMPANY.legalName}, exploitant le restaurant {constants.COMPANY.name} (ci-après l'«&nbsp;éditeur&nbsp;»), dont les coordonnées figurent dans les mentions légales du site.
+			</p>
 			<p>Les présentes CGU régissent uniquement l'accès et l'utilisation du site. Les prestations de restauration de {constants.COMPANY.name} (sur place et à emporter) ne sont pas régies par les présentes CGU, qui ne concernent que l'utilisation du site.</p>
 
 			<h3>Article 2 – Accès au site</h3>

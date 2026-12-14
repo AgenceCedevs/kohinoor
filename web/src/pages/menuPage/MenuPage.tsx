@@ -127,6 +127,13 @@ function MenuPage(): ReactElement {
 											{dish.note && <p className="mp-dish__note">{dish.note}</p>}
 
 											{dish.description && <p className="mp-dish__desc">{dish.description}</p>}
+											{dish.details && dish.details.length > 0 && (
+												<ul className="mp-dish__details">
+													{dish.details.map((detail) => (
+														<li key={detail}>{detail}</li>
+													))}
+												</ul>
+											)}
 										</div>
 									</li>
 								))}
