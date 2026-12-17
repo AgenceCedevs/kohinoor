@@ -5,11 +5,31 @@ import { Link } from "react-router";
 import Elephant from "../../components/elephant/Elephant";
 import Photo from "../../components/photo/Photo";
 import Seo from "../../components/seo/Seo";
-import type { Dish, MenuCategory } from "../../data/menu";
+import type { Dish, MenuCategory, ServiceMode } from "../../data/menu";
 import { formatDishPrice, isDineIn, isTakeaway, menuCategories } from "../../data/menu";
 import "./MenuPage.css";
 
 type ServiceFilter = "all" | "dine-in" | "takeaway";
+
+type PriceGroup = {
+	modes: readonly ServiceMode[];
+	price: string;
+};
+
+const SERVICE_MODES: readonly ServiceMode[] = ["dine-in", "takeaway"];
+
+const SERVICE_LABELS: Record<ServiceMode, string> = {
+	"dine-in": "Sur place",
+	takeaway: "À emporter",
+};
+
+function getPriceGroups(dish: Dish, filter: ServiceFilter): readonly PriceGroup[] {
+	const modes: readonly ServiceMode[] = SERVICE_MODES.filter((mode) => (filter === "all" || filter === mode) && (mode === "dine-in" ? isDineIn(dish) : isTakeaway(dish)));
+	const groups: readonly PriceGroup[] = modes.map((mode) => ({ modes: [mode], price: formatDishPrice(dish, mode) }));
+	const samePrice: boolean = groups.length === 2 && groups[0]?.price === groups[1]?.price;
+
+	return samePrice ? [{ modes, price: formatDishPrice(dish, "dine-in") }] : groups;
+}
 
 function MenuPage(): ReactElement {
 	const { COMPANY } = constants;
@@ -116,13 +136,20 @@ function MenuPage(): ReactElement {
 										)}
 										<div className="mp-dish__body">
 											<div className="mp-dish__head">
-												<span className="mp-dish__services">
-													{isDineIn(dish) && <span className="mp-dish__service mp-dish__service--dine-in">Sur place</span>}
-													{isTakeaway(dish) && <span className="mp-dish__service mp-dish__service--takeaway">À emporter</span>}
-												</span>
 												<h3 className="mp-dish__name">{dish.name}</h3>
 												<span className="mp-dish__leader" aria-hidden="true" />
-												<p className="mp-dish__price">{formatDishPrice(dish)}</p>
+												<div className="mp-dish__prices">
+													{getPriceGroups(dish, serviceFilter).map((group) => (
+														<p className="mp-dish__price-line" key={group.modes.join("-")}>
+															{group.modes.map((mode) => (
+																<span className={`mp-dish__service mp-dish__service--${mode}`} key={mode}>
+																	{SERVICE_LABELS[mode]}
+																</span>
+															))}
+															<span className="mp-dish__price">{group.price}</span>
+														</p>
+													))}
+												</div>
 											</div>
 											{dish.note && <p className="mp-dish__note">{dish.note}</p>}
 

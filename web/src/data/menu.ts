@@ -11,9 +11,14 @@ export type DishVariant = {
 /** Mode de service : sur place uniquement, à emporter uniquement, ou les deux. */
 export type DishService = "dine-in" | "takeaway" | "both";
 
+export type ServiceMode = Exclude<DishService, "both">;
+
 export type Dish = {
 	name: string;
+	/** Prix sur place (ou prix à emporter pour un plat uniquement à emporter). */
 	price: number;
+	/** Prix à emporter, à renseigner seulement s'il diffère du prix sur place. */
+	takeawayPrice?: number;
 	service: DishService;
 	description?: string;
 	note?: string;
@@ -89,15 +94,14 @@ export const menuCategories: readonly MenuCategory[] = [
 		dishes: [
 			{ name: "Raïta", price: 6, service: "both", description: "Concombre, tomates, yaourt, carottes avec cumin" },
 			{ name: "Pakora", price: 6, service: "both", description: "Beignets d'aubergines" },
-			{ name: "Samossa", price: 7, service: "both", description: "Cornet frit, farci aux légumes", featured: true },
+			{ name: "Samossa", price: 7, takeawayPrice: 6, service: "both", description: "Cornet frit, farci aux légumes", featured: true },
 			{ name: "Onion Bhajia", price: 6, service: "both", description: "Beignets d'oignons" },
-			{ name: "Sheesh Kebab", price: 8, service: "both", description: "Brochette de gigot haché aux herbes fraîches, cuite au tandoor", featured: true },
-			{ name: "Saumon Tikka", price: 8, service: "both", description: "Morceaux de poisson longuement marinés dans différentes épices, cuits en brochettes au tandoor", featured: true },
+			{ name: "Sheesh Kebab", price: 8, takeawayPrice: 6, service: "both", description: "Brochette de gigot haché aux herbes fraîches, cuite au tandoor", featured: true },
+			{ name: "Saumon Tikka", price: 8, takeawayPrice: 6, service: "both", description: "Morceaux de poisson longuement marinés dans différentes épices, cuits en brochettes au tandoor", featured: true },
 			{ name: "Dal Soupe", price: 8, service: "dine-in", description: "Soupe de lentilles jaunes aux épices façon indienne" },
-			{ name: "Bartha Massala", price: 7, service: "both", description: "Caviar d'aubergines et yaourt, concombre et tomates fraîches au cumin grillé" },
+			{ name: "Bartha Massala", price: 7, takeawayPrice: 6, service: "both", description: "Caviar d'aubergines et yaourt, concombre et tomates fraîches au cumin grillé" },
 			{ name: "Vegetable Soupe", price: 8, service: "dine-in", description: "Soupe préparée avec différents légumes frais de saison" },
-			{ name: "Shahi Mixte", price: 22, service: "both", note: "Assortiment pour deux personnes", description: "Morceaux de poisson, poulet, agneau, sheesh kebab, pakora, onion bhajia", featured: true },
-			{ name: "Poulet Tandoori", price: 6, service: "takeaway", description: "Cuisse de poulet marinée et grillée au tandoor" },
+			{ name: "Shahi Mixte", price: 22, takeawayPrice: 20, service: "both", note: "Assortiment pour deux personnes", description: "Morceaux de poisson, poulet, agneau, sheesh kebab, pakora, onion bhajia", featured: true },
 		],
 	},
 	{
@@ -107,14 +111,13 @@ export const menuCategories: readonly MenuCategory[] = [
 		tone: "mains",
 		note: RICE_NOTE,
 		dishes: [
-			{ name: "Poulet Vindaloo", price: 18, service: "both", description: "Cubes de poulet piquants, pommes de terre massala et coriandre" },
-			{ name: "Poulet Shahi Korma", price: 18, service: "dine-in", description: "Curry de poulet, amandes, raisins secs, noix de cajou" },
-			{ name: "Poulet Tikka Massala", price: 18, service: "both", description: "Volaille désossée grillée au tandoor, servie en sauce aux épices fraîches" },
-			{ name: "Butter Chicken", price: 18, service: "dine-in", description: "Poulet grillé au tandoor, puis cuisiné au beurre et à la tomate" },
-			{ name: "Poulet Palak", price: 18, service: "both", description: "Curry de poulet aux épinards" },
-			{ name: "Poulet Beurre", price: 14, service: "takeaway" },
-			{ name: "Poulet Madras", price: 14, service: "takeaway", description: "Poulet au curry relevé" },
-			{ name: "Poulet Mouglaï", price: 14, service: "takeaway", description: "Curry de poulet, amandes, raisins secs, noix de cajou" },
+			{ name: "Poulet Vindaloo", price: 18, takeawayPrice: 14, service: "both", description: "Cubes de poulet piquants, pommes de terre massala et coriandre" },
+			{ name: "Poulet Shahi Korma", price: 18, takeawayPrice: 14, service: "both", description: "Curry de poulet, amandes, raisins secs, noix de cajou" },
+			{ name: "Poulet Tikka Massala", price: 18, takeawayPrice: 14, service: "both", description: "Volaille désossée grillée au tandoor, servie en sauce aux épices fraîches" },
+			{ name: "Butter Chicken", price: 18, takeawayPrice: 14, service: "both", description: "Poulet grillé au tandoor, puis cuisiné au beurre et à la tomate" },
+			{ name: "Poulet Palak", price: 18, takeawayPrice: 14, service: "both", description: "Curry de poulet aux épinards" },
+			{ name: "Poulet Beurre", price: 18, takeawayPrice: 14, service: "both" },
+			{ name: "Poulet Madras", price: 18, takeawayPrice: 14, service: "both", description: "Poulet au curry relevé" },
 			{ name: "Poulet Tikka", price: 14, service: "takeaway", description: "Morceaux de poulet désossés et marinés dans différentes épices, cuits en brochettes au tandoor, sans sauce" },
 		],
 	},
@@ -125,11 +128,11 @@ export const menuCategories: readonly MenuCategory[] = [
 		tone: "mains",
 		note: RICE_NOTE,
 		dishes: [
-			{ name: "Agneau Shahi Korma", price: 20, service: "both", description: "Curry d'agneau aux amandes, noix de cajou, raisins secs, pistaches" },
-			{ name: "Agneau Palak", price: 20, service: "both", description: "Curry d'agneau aux épinards" },
-			{ name: "Agneau Vindaloo", price: 20, service: "dine-in", description: "Cubes d'agneau piquants mélangés avec des pommes de terre" },
-			{ name: "Agneau Tikka Massala", price: 20, service: "both", description: "Spécialité : agneau désossé, tomates, beurre, cuit au tandoor" },
-			{ name: "Agneau Madras", price: 20, service: "both", description: "Curry d'agneau relevé, spécialité de Madras" },
+			{ name: "Agneau Shahi Korma", price: 20, takeawayPrice: 15, service: "both", description: "Curry d'agneau aux amandes, noix de cajou, raisins secs, pistaches" },
+			{ name: "Agneau Palak", price: 20, takeawayPrice: 15, service: "both", description: "Curry d'agneau aux épinards" },
+			{ name: "Agneau Vindaloo", price: 20, takeawayPrice: 15, service: "both", description: "Cubes d'agneau piquants mélangés avec des pommes de terre" },
+			{ name: "Agneau Tikka Massala", price: 20, takeawayPrice: 15, service: "both", description: "Spécialité : agneau désossé, tomates, beurre, cuit au tandoor" },
+			{ name: "Agneau Madras", price: 20, takeawayPrice: 15, service: "both", description: "Curry d'agneau relevé, spécialité de Madras" },
 			{ name: "Agneau Tikka", price: 15, service: "takeaway", description: "Agneau longuement mariné dans différentes épices, cuit en brochettes au tandoor, sans sauce" },
 		],
 	},
@@ -139,7 +142,7 @@ export const menuCategories: readonly MenuCategory[] = [
 		labelEn: "Beef",
 		tone: "mains",
 		note: RICE_NOTE,
-		dishes: [{ name: "Bœuf Massala", price: 20, service: "both", description: "Spécialité : curry de bœuf aux épices" }],
+		dishes: [{ name: "Bœuf Massala", price: 20, takeawayPrice: 15, service: "both", description: "Spécialité : curry de bœuf aux épices" }],
 	},
 	{
 		id: "biryanis",
@@ -147,12 +150,12 @@ export const menuCategories: readonly MenuCategory[] = [
 		labelEn: "Biryanis",
 		tone: "mains",
 		dishes: [
-			{ name: "Biryani Poulet", price: 19, service: "both", description: "Riz préparé avec poulet désossé et épices" },
-			{ name: "Biryani Bœuf", price: 20, service: "both", description: "Riz préparé avec bœuf et épices" },
-			{ name: "Biryani Agneau", price: 20, service: "both", description: "Riz préparé avec agneau et épices" },
-			{ name: "Biryani Crevettes", price: 20, service: "both", description: "Riz préparé avec crevettes décortiquées et épices" },
-			{ name: "Shahi Biryani Mixte", price: 24, service: "both", description: "Riz au safran mijoté avec poulet, agneau, crevettes et fruits secs" },
-			{ name: "Biryani Légumes", price: 14, service: "takeaway", description: "Riz préparé avec différents légumes et épices" },
+			{ name: "Biryani Poulet", price: 19, takeawayPrice: 14, service: "both", description: "Riz préparé avec poulet désossé et épices" },
+			{ name: "Biryani Bœuf", price: 20, takeawayPrice: 15, service: "both", description: "Riz préparé avec bœuf et épices" },
+			{ name: "Biryani Agneau", price: 20, takeawayPrice: 15, service: "both", description: "Riz préparé avec agneau et épices" },
+			{ name: "Biryani Crevettes", price: 20, takeawayPrice: 15, service: "both", description: "Riz préparé avec crevettes décortiquées et épices" },
+			{ name: "Shahi Biryani Mixte", price: 24, takeawayPrice: 20, service: "both", description: "Riz au safran mijoté avec poulet, agneau, crevettes et fruits secs" },
+			{ name: "Biryani Légumes", price: 20, takeawayPrice: 14, service: "both", description: "Riz préparé avec différents légumes et épices" },
 		],
 	},
 	{
@@ -162,11 +165,11 @@ export const menuCategories: readonly MenuCategory[] = [
 		tone: "mains",
 		note: RICE_NOTE,
 		dishes: [
-			{ name: "Crevettes Shahi", price: 20, service: "both", description: "Curry de crevettes, crème fraîche, raisins secs, noix de coco" },
-			{ name: "Crevettes Madras", price: 20, service: "both", description: "Curry de crevettes relevé au gingembre, coriandre fraîche" },
-			{ name: "Saumon Shahi", price: 20, service: "both", description: "Morceaux de saumon aux amandes, crème fraîche, raisins secs" },
-			{ name: "Saumon Massala", price: 20, service: "both", description: "Saumon frit avec sauce piquante" },
-			{ name: "Gambas Shahi ou Massala", price: 25, service: "both", description: "Crevettes géantes cuites au tandoor, sauce gingembre, coriandre et menthe fraîche" },
+			{ name: "Crevettes Shahi", price: 20, takeawayPrice: 15, service: "both", description: "Curry de crevettes, crème fraîche, raisins secs, noix de coco" },
+			{ name: "Crevettes Madras", price: 20, takeawayPrice: 15, service: "both", description: "Curry de crevettes relevé au gingembre, coriandre fraîche" },
+			{ name: "Saumon Shahi", price: 20, takeawayPrice: 15, service: "both", description: "Morceaux de saumon aux amandes, crème fraîche, raisins secs" },
+			{ name: "Saumon Massala", price: 20, takeawayPrice: 15, service: "both", description: "Saumon frit avec sauce piquante" },
+			{ name: "Gambas Shahi ou Massala", price: 25, takeawayPrice: 22, service: "both", description: "Crevettes géantes cuites au tandoor, sauce gingembre, coriandre et menthe fraîche" },
 			{ name: "Saint-Jacques Shahi", price: 25, service: "dine-in", description: "Curry de saint-jacques, crème fraîche, raisins secs, noix de coco" },
 		],
 	},
@@ -177,7 +180,7 @@ export const menuCategories: readonly MenuCategory[] = [
 		tone: "desserts",
 		dishes: [
 			{ name: "Gâteau souji halwa", price: 5, service: "both", description: "Semoule, sucre, lait, cardamome, noix de coco" },
-			{ name: "Glace maison kulfi", price: 5, service: "dine-in", description: "Lait, sucre, pistache, noix de coco, amandes, eau de kewra, sirop de rose" },
+			{ name: "Glace maison kulfi", price: 5, service: "both", description: "Lait, sucre, pistache, noix de coco, amandes, eau de kewra, sirop de rose" },
 			{ name: "Pâtisserie maison gulab jamun", price: 5, service: "both", description: "Lait en poudre, sucre, crème fraîche, noix de coco, amandes, eau de kewra" },
 			{ name: "Café gourmand", price: 6, service: "dine-in", description: "Trois desserts indiens avec café ou thé" },
 			{ name: "Coupe 2 boules au choix", price: 7, service: "dine-in", description: "Vanille, noix de coco, mangue, fruits de la passion, citron vert, chocolat, cassis" },
@@ -213,7 +216,7 @@ export const menuCategories: readonly MenuCategory[] = [
 			{ name: "Keema Nan", price: 4, service: "both", description: "Beurre, viande hachée" },
 			{ name: "Cheese Nan", price: 4, service: "both", description: "Pâte levée au fromage" },
 			{ name: "Nan Massala", price: 4, service: "both", description: "Légumes et épices" },
-			{ name: "Nan ail", price: 4, service: "dine-in", description: "Pâte non levée, farine, ail" },
+			{ name: "Nan ail", price: 4, service: "both", description: "Pâte non levée, farine, ail" },
 			{ name: "Parata", price: 4, service: "both", description: "Pâte non levée, farine, beurre" },
 		],
 	},
@@ -222,8 +225,8 @@ export const menuCategories: readonly MenuCategory[] = [
 		label: "Boissons fraîches",
 		labelEn: "Cold drinks",
 		dishes: [
-			{ name: "Lassi", price: 4, service: "dine-in", note: "Boisson indienne", description: "Salée, sucrée, mangue, rose" },
-			{ name: "Lassi rose ou mangue (50 cl)", price: 4, service: "takeaway", note: "Boisson indienne" },
+			{ name: "Lassi", price: 4, service: "both", note: "Boisson indienne", description: "Salée, sucrée, mangue, rose" },
+			{ name: "Lassi rose ou mangue (50 cl)", price: 4, service: "both", note: "Boisson indienne" },
 			{ name: "Coca", price: 3.5, service: "dine-in" },
 			{ name: "Orangina", price: 3.5, service: "dine-in" },
 			{ name: "Limonade", price: 3.5, service: "dine-in" },
@@ -390,10 +393,19 @@ export function getStartingPrice(category: MenuCategory): number {
 	return Math.min(...prices);
 }
 
-export function formatDishPrice(dish: Dish): string {
+/** Sans mode, affiche les deux prix lorsqu'ils diffèrent. */
+export function formatDishPrice(dish: Dish, mode?: ServiceMode): string {
 	if (dish.variants && dish.variants.length > 0) {
 		return dish.variants.map((variant) => `${formatPrice(variant.price)} (${variant.label})`).join(" / ");
 	}
-	const formatted = formatPrice(dish.price);
-	return dish.supplement ? `+${formatted}` : formatted;
+	const format = (price: number): string => (dish.supplement ? `+${formatPrice(price)}` : formatPrice(price));
+	const takeawayPrice: number = dish.takeawayPrice ?? dish.price;
+
+	if (mode === "takeaway") {
+		return format(takeawayPrice);
+	}
+	if (mode === "dine-in" || takeawayPrice === dish.price) {
+		return format(dish.price);
+	}
+	return `${format(dish.price)} sur place / ${format(takeawayPrice)} à emporter`;
 }

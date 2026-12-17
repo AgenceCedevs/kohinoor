@@ -10,9 +10,11 @@ const CITY = "Saint-Nazaire";
 const PHONE = "+33240914576";
 const MOBILE = "+33763091965";
 const SIREN = "450240403";
-const WEEK_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
+const EARLY_DAYS = ["Monday", "Wednesday", "Thursday", "Sunday"] as const;
+const LATE_DAYS = ["Friday", "Saturday"] as const;
 const LUNCH = { opens: "12:00", closes: "14:00" } as const;
-const DINNER = { opens: "19:00", closes: "22:00" } as const;
+const DINNER = { opens: "19:00", closes: "21:30" } as const;
+const LATE_DINNER = { opens: "19:00", closes: "22:00" } as const;
 
 const ADDRESS_QUERY = `${COMPANY_NAME}, ${STREET}, ${POSTAL_CODE} ${CITY}`;
 
@@ -53,8 +55,16 @@ export const constants = {
 		countryName: "France",
 		latitude: 47.2780407,
 		longitude: -2.2106613,
-		hours: `Tous les jours, de ${formatTime(LUNCH.opens)} à ${formatTime(LUNCH.closes)} et de ${formatTime(DINNER.opens)} à ${formatTime(DINNER.closes)}`,
-		openingHours: [LUNCH, DINNER].map(({ opens, closes }) => ({ dayOfWeek: WEEK_DAYS, opens, closes })),
+		hours: [
+			`Lundi, mercredi, jeudi et dimanche : ${formatTime(LUNCH.opens)} – ${formatTime(LUNCH.closes)} et ${formatTime(DINNER.opens)} – ${formatTime(DINNER.closes)}`,
+			`Vendredi et samedi : ${formatTime(LUNCH.opens)} – ${formatTime(LUNCH.closes)} et ${formatTime(LATE_DINNER.opens)} – ${formatTime(LATE_DINNER.closes)}`,
+			"Mardi : fermé",
+		].join("\n"),
+		openingHours: [
+			{ dayOfWeek: [...EARLY_DAYS, ...LATE_DAYS], ...LUNCH },
+			{ dayOfWeek: EARLY_DAYS, ...DINNER },
+			{ dayOfWeek: LATE_DAYS, ...LATE_DINNER },
+		],
 		mapsUrl: "https://www.google.com/maps?cid=17999606437619822120",
 		mapsEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS_QUERY)}&output=embed`,
 		googleReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJM6lmj9FlBUgRKO4pY7Byy_k",
