@@ -429,9 +429,20 @@
 	margin-top: 0;
 }
 
-.hp-info__card p {
+.hp-info__card p,
+.hp-info__hours {
 	margin: 0;
 	line-height: 1.6;
+}
+
+.hp-info__hours {
+	padding: 0;
+	list-style: none;
+}
+
+.hp-info__days {
+	font-weight: 700;
+	color: var(--accent);
 }
 
 .hp-info__card a {

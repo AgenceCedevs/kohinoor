@@ -34,7 +34,7 @@ function getPriceGroups(dish: Dish, filter: ServiceFilter): readonly PriceGroup[
 function MenuPage(): ReactElement {
 	const { COMPANY } = constants;
 	const pageRef = useRef<HTMLElement>(null);
-	const tabsRef = useRef<HTMLElement>(null);
+	const tabsRef = useRef<HTMLDivElement>(null);
 	const [serviceFilter, setServiceFilter] = useState<ServiceFilter>("all");
 
 	const matchesFilter = (dish: Dish): boolean => {
@@ -93,30 +93,33 @@ function MenuPage(): ReactElement {
 				</header>
 
 				<div className="mp-container">
-					<fieldset className="mp-legend" aria-label="Filtrer les plats par service">
-						<button type="button" className="mp-dish__service mp-dish__service--dine-in" aria-pressed={serviceFilter === "all"} onClick={() => selectFilter("all")}>
-							Tous
-						</button>
-						<button type="button" className="mp-dish__service mp-dish__service--dine-in" aria-pressed={serviceFilter === "dine-in"} onClick={() => selectFilter("dine-in")}>
-							Sur place
-						</button>
-						<button type="button" className="mp-dish__service mp-dish__service--takeaway" aria-pressed={serviceFilter === "takeaway"} onClick={() => selectFilter("takeaway")}>
-							À emporter
-						</button>
-					</fieldset>
-					{visibleCategories.length > 1 && (
-						<nav ref={tabsRef} className="mp-tabs" aria-label="Catégories de la carte">
-							<ul className="mp-tabs__list">
-								{visibleCategories.map((category) => (
-									<li key={category.id}>
-										<Link className={category.tone ? `mp-tabs__link mp-tabs__link--${category.tone}` : "mp-tabs__link"} to={`#${category.id}`}>
-											{category.label}
-										</Link>
-									</li>
-								))}
-							</ul>
-						</nav>
-					)}
+					<div ref={tabsRef} className="mp-tabs">
+						{visibleCategories.length > 1 && (
+							<nav aria-label="Catégories de la carte">
+								<ul className="mp-tabs__list">
+									{visibleCategories.map((category) => (
+										<li key={category.id}>
+											<Link className={category.tone ? `mp-tabs__link mp-tabs__link--${category.tone}` : "mp-tabs__link"} to={`#${category.id}`}>
+												{category.label}
+											</Link>
+										</li>
+									))}
+								</ul>
+							</nav>
+						)}
+						<fieldset className="mp-legend" aria-label="Filtrer les plats par service">
+							<button type="button" className="mp-dish__service mp-dish__service--dine-in" aria-pressed={serviceFilter === "all"} onClick={() => selectFilter("all")}>
+								Tous
+							</button>
+							<button type="button" className="mp-dish__service mp-dish__service--dine-in" aria-pressed={serviceFilter === "dine-in"} onClick={() => selectFilter("dine-in")}>
+								Sur place
+							</button>
+							<button type="button" className="mp-dish__service mp-dish__service--takeaway" aria-pressed={serviceFilter === "takeaway"} onClick={() => selectFilter("takeaway")}>
+								À emporter
+							</button>
+							<span className="mp-legend__note">À emporter : plats servis sans riz ni accompagnement</span>
+						</fieldset>
+					</div>
 
 					{visibleCategories.map((category) => (
 						<section className="mp-category" id={category.id} key={category.id} aria-labelledby={`${category.id}-title`}>

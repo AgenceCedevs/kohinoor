@@ -20,7 +20,7 @@ const ADDRESS_QUERY = `${COMPANY_NAME}, ${STREET}, ${POSTAL_CODE} ${CITY}`;
 
 const formatPhone = (phone: string): string => phone.replace("+33", "0").replace(/(\d{2})(?=\d)/g, "$1 ");
 const formatTime = (time: string): string => time.replace(":00", "\u00a0h").replace(":", "\u00a0h\u00a0");
-
+const formatRange = (open: string, close: string): string => `${formatTime(open)} – ${formatTime(close)}`;
 export const constants = {
 	...routes,
 	COMPANY: {
@@ -56,10 +56,16 @@ export const constants = {
 		latitude: 47.2780407,
 		longitude: -2.2106613,
 		hours: [
-			`Lundi, mercredi, jeudi et dimanche : ${formatTime(LUNCH.opens)} – ${formatTime(LUNCH.closes)} et ${formatTime(DINNER.opens)} – ${formatTime(DINNER.closes)}`,
-			`Vendredi et samedi : ${formatTime(LUNCH.opens)} – ${formatTime(LUNCH.closes)} et ${formatTime(LATE_DINNER.opens)} – ${formatTime(LATE_DINNER.closes)}`,
-			"Mardi : fermé",
-		].join("\n"),
+			{
+				days: "Lundi, mercredi, jeudi, dimanche",
+				slots: [formatRange(LUNCH.opens, LUNCH.closes), formatRange(DINNER.opens, DINNER.closes)],
+			},
+			{
+				days: "Vendredi, samedi",
+				slots: [formatRange(LUNCH.opens, LUNCH.closes), formatRange(LATE_DINNER.opens, LATE_DINNER.closes)],
+			},
+			{ days: "Mardi", slots: ["Fermé"] },
+		],
 		openingHours: [
 			{ dayOfWeek: [...EARLY_DAYS, ...LATE_DAYS], ...LUNCH },
 			{ dayOfWeek: EARLY_DAYS, ...DINNER },

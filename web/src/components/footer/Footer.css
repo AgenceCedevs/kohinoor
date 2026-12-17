@@ -37,6 +37,27 @@
 	margin-bottom: 0.75rem;
 }
 
+.footer__hours {
+	display: grid;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.footer__hours-row {
+	display: flex;
+	flex-direction: column;
+}
+
+.footer__hours-days {
+	font-weight: 600;
+}
+
+.footer__hours-time {
+	white-space: nowrap;
+}
+
 .footer__link {
 	color: inherit;
 	text-decoration: none;

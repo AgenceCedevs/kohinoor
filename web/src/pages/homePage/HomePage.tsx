@@ -153,7 +153,13 @@ function HomePage(): ReactElement {
 									Mobile : <a href={COMPANY.mobileHref}>{COMPANY.mobileDisplay}</a>
 								</p>
 								<h3>Horaires</h3>
-								<p>{COMPANY.hours}</p>
+								<ul className="hp-info__hours">
+									{COMPANY.hours.map((entry) => (
+										<li key={entry.days}>
+											<span className="hp-info__days">{entry.days}</span> : {entry.slots.join(" et ")}
+										</li>
+									))}
+								</ul>
 							</div>
 							<div className="hp-info__map">
 								<iframe title={`Plan d'accès - ${COMPANY.name}`} src={COMPANY.mapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />

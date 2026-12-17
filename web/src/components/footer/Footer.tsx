@@ -80,7 +80,18 @@ function Footer(): ReactElement {
 								{constants.COMPANY.postalCode} {constants.COMPANY.city}
 							</a>
 						</p>
-						<p>{constants.COMPANY.hours}</p>
+						<ul className="footer__hours">
+							{constants.COMPANY.hours.map((line) => (
+								<li key={line.days} className="footer__hours-row">
+									<span className="footer__hours-days">{line.days}</span>
+									{line.slots.map((slot) => (
+										<span key={slot} className="footer__hours-time">
+											{slot}
+										</span>
+									))}
+								</li>
+							))}
+						</ul>
 						<p>
 							<a className="footer__link" href={`mailto:${constants.COMPANY.email}`}>
 								{constants.COMPANY.email}
