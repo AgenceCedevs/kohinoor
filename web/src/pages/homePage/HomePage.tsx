@@ -7,7 +7,7 @@ import type { MenuCategory } from "../../data/menu";
 import { formatPrice, getStartingPrice, menuCategories } from "../../data/menu";
 import "./HomePage.css";
 
-const facts: readonly string[] = ["100 % halal", "Cuisson au tandoor", "Menu midi à partir de 13 € en semaine", "Thali végétarien"];
+const facts: readonly string[] = ["100 % halal", "Cuisson au tandoor", "Menu midi à partir de 13 € en semaine", "Thali végétarien", "Réceptions et repas d'affaires"];
 
 const highlightedCategories: readonly MenuCategory[] = menuCategories.filter((category) => category.tone !== undefined);
 
@@ -18,7 +18,7 @@ function HomePage(): ReactElement {
 		<>
 			<Seo
 				title="Restaurant indien halal à Saint-Nazaire"
-				description="Kohinoor, restaurant indien 100 % halal à Saint-Nazaire : samossa, sheesh kebab, saumon tikka et spécialités indiennes, sur place ou à emporter."
+				description="Kohinoor, restaurant indien 100 % halal à Saint-Nazaire : samossa, sheesh kebab, saumon tikka et spécialités indiennes, sur place, à emporter ou pour vos réceptions."
 				path={constants.ROUTE_HOME}
 				ogTitle={`${import.meta.env.VITE_APP_NAME} - Spécialités indiennes à Saint-Nazaire`}
 				ogDescription="Cuisine indienne halal, épices et cuisson au tandoori au cœur de Saint-Nazaire."
@@ -58,6 +58,7 @@ function HomePage(): ReactElement {
 							<div className="hp-about__text">
 								<p>Au Kohinoor, la carte suit les recettes indiennes : currys de poulet, d'agneau ou de crevettes, biryanis au riz basmati et brochettes grillées au tandoor, le four traditionnel qui donne au poulet tikka et au sheesh kebab leur goût grillé.</p>
 								<p>Toute la viande est halal. Le midi en semaine, le menu rapide à 13 € comprend un plat tandoori, un raïta, du riz, un nan au fromage et un légume au choix.</p>
+								<p>Le Kohinoor vous reçoit pour célébrer une occasion particulière, réunir vos proches autour d'un même repas ou accueillir vos collaborateurs le temps d'un déjeuner d'affaires. Contactez-nous pour préparer votre venue.</p>
 								<p>Le nom du restaurant vient du Koh-i-Noor, l'un des diamants les plus célèbres au monde.</p>
 								<ul className="hp-about__facts">
 									{facts.map((fact) => (
@@ -173,7 +174,7 @@ function HomePage(): ReactElement {
 					<div className="hp-section-inner hp-section-inner--narrow hp-cta__inner">
 						<header>
 							<h2>Envie d'un voyage gustatif en Inde ?</h2>
-							<p>Appelez-nous ou parcourez la carte pour préparer votre repas.</p>
+							<p>Appelez-nous pour réserver une table, célébrer une occasion ou organiser un repas d'affaires, ou parcourez la carte pour préparer votre venue.</p>
 						</header>
 						<div className="hp-cta__actions">
 							<Link to={constants.ROUTE_MENU} className="hp-btn hp-btn--gold hp-btn--lg">
