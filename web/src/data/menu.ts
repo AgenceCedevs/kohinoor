@@ -59,7 +59,7 @@ export const menuCategories: readonly MenuCategory[] = [
 					"Mix raïta : yaourt maison aux fruits et épices grillées",
 					"Vegetable korma : légumes aux épices vertes à la manière du nord de l'Inde",
 					"Baïngan bhurta : fondue d'aubergines aux aromates et herbes fraîches",
-					"Riz basmati safrané cuit à l'étuvée et nan",
+					"Riz basmati safrané cuit à l'étuvée ou nan",
 				],
 			},
 			{
@@ -67,7 +67,7 @@ export const menuCategories: readonly MenuCategory[] = [
 				price: 27,
 				service: "dine-in",
 				note: "Sauf week-end et jours fériés",
-				details: ["Entrée au choix : onion bhajia, sheesh kebab ou samossa, avec nan au fromage ou aux légumes", "Plat au choix : agneau curry, poulet tikka massala ou saumon shahi, avec riz basmati au safran", "Dessert au choix : pâtisserie maison, glace maison, café ou thé"],
+				details: ["Entrée au choix : onion bhajia, sheesh kebab ou samossa, avec nan au fromage ou aux légumes", "Plat au choix : agneau curry, poulet tikka massala ou saumon shahi, avec riz basmati au safran", "Dessert au choix : pâtisserie maison ou glace maison ou café ou thé"],
 			},
 			{
 				name: "Menu rapide",
